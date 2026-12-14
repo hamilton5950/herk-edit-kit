@@ -14,7 +14,8 @@
 // Cache (listing, session, log) goes to video-projects/_broll/<BRAND>/, which is gitignored.
 import fs from 'fs';
 import path from 'path';
-import { spawnSync } from 'child_process';
+import { spawnSync, spawn } from 'child_process';
+import http from 'http';
 import { Readable } from 'stream';
 import { pipeline } from 'stream/promises';
 import { fileURLToPath } from 'url';
@@ -98,6 +99,47 @@ async function download(brand, url, dest) {
   }
 }
 
+
+// ffmpeg's own web requests are refused by WorkDrive, so serve the clip to ffmpeg through a tiny
+// local relay that fetches it the same way downloads do (session cookie + Referer, byte ranges).
+async function withRelay(brand, url, fn) {
+  const s = session(brand);
+  const server = http.createServer(async (req, res) => {
+    try {
+      const headers = { Cookie: s.cookie, Referer: s.referer };
+      if (req.headers.range) headers.Range = req.headers.range;
+      const up = await fetch(url, { headers, method: req.method === 'HEAD' ? 'HEAD' : 'GET' });
+      const out = {};
+      for (const h of ['content-type', 'content-length', 'content-range', 'accept-ranges']) {
+        const v = up.headers.get(h); if (v) out[h] = v;
+      }
+      if (!out['accept-ranges']) out['accept-ranges'] = 'bytes';
+      res.writeHead(up.status, out);
+      if (req.method === 'HEAD' || !up.body) return res.end();
+      const body = Readable.fromWeb(up.body);
+      res.on('close', () => body.destroy());
+      body.on('error', () => res.destroy());
+      body.pipe(res);
+    } catch { if (!res.headersSent) res.writeHead(502); res.end(); }
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  try { return await fn(`http://127.0.0.1:${server.address().port}/clip`); }
+  finally { server.closeAllConnections?.(); server.close(); }
+}
+
+function run(cmd, args) {
+  return new Promise(resolve => {
+    const p = spawn(cmd, args, { stdio: ['ignore', 'inherit', 'inherit'] });
+    p.on('error', () => resolve(1)); p.on('close', code => resolve(code));
+  });
+}
+
+async function grabFrame(brand, url, seconds, out) {
+  const code = await withRelay(brand, url, local => run('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y',
+    '-ss', String(seconds), '-i', local, '-frames:v', '1', '-vf', 'scale=-2:540', out]));
+  return code === 0 && fs.existsSync(out);
+}
+
 const [cmd, brand, ...rest] = process.argv.slice(2);
 if (!cmd || !brand) {
   console.error('usage: npm run broll -- <check|list|log|frame|get> <BRAND> ...  (see scripts/broll/broll.mjs)');
@@ -124,11 +166,9 @@ if (cmd === 'check') {
   const [clip, seconds, out] = rest;
   if (!clip || !seconds || !out) { console.error('usage: frame <BRAND> <clip> <seconds> <out.jpg>'); process.exit(1); }
   const f = findClip(listing(brand), clip);
-  const s = session(brand);
-  const headers = `Cookie: ${s.cookie}\r\nReferer: ${s.referer}\r\n`;
-  const r = spawnSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-headers', headers, '-ss', String(seconds),
-    '-i', f.download, '-frames:v', '1', '-vf', 'scale=-2:540', out], { stdio: 'inherit' });
-  if (r.status !== 0) { console.error('frame grab failed; the session may have expired. Try again.'); fs.rmSync(path.join(cacheDir(brand), 'session.json'), { force: true }); process.exit(6); }
+  const ok = await grabFrame(brand, f.download, seconds, out);
+  if (!ok) { fs.rmSync(path.join(cacheDir(brand), 'session.json'), { force: true });
+    if (!(await grabFrame(brand, f.download, seconds, out))) { console.error('frame grab failed. Check the internet connection and try again.'); process.exit(6); } }
   console.log(`frame ${f.path} @ ${seconds}s -> ${out}`);
 } else if (cmd === 'get') {
   const [clip, destDir] = rest;
