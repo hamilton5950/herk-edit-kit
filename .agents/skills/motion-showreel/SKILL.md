@@ -3,6 +3,18 @@ name: motion-showreel
 description: Design and build a 10-30 second motion-design showreel or brand reel in the style of Nate's Opus 5.5 "CLAUDE / MOTION REEL": one brand motif transformed through labeled craft chapters, a persistent HUD, cuts locked to a 120-130 BPM grid, a sub-second flurry, and a held logo lockup that answers the opening. Use when asked for a showreel, sizzle reel, brand reel, motion reel, "a reel like the Opus one", "show off motion design for <brand>", a 15-second brand film cut to music, or to study why a reference reel works and rebuild that energy for another brand.
 ---
 
+## H+A brand check (do this first)
+This kit makes videos for H+A brands. Before any step in this skill:
+1. Confirm the brand: the `Brand:` line at the top of the project's `DESIGN.md`. If it is missing, ask
+   "Which brand is this video for: VISION, MWACA, ACA, NACAT, AEC, BIMRS or EuroTrain?" and record it there.
+2. Read `brands/<BRAND>/BRAND.md` and follow it. Re-read its colour, font, logo, video-style and end-card
+   sections before choosing colours, type, on-screen text, captions, music, motion graphics or the end card.
+   Where this skill or Nate's house style disagrees with the brand file, the brand file wins; the user's
+   direct request beats both. Use logos and fonts from `assets/brand/` (copied from `brands/<BRAND>/`).
+3. If the brand file says NOT FILLED IN YET, tell the user and ask whether to continue with neutral styling.
+   Never invent brand colours, fonts, logos, taglines or event details.
+4. The brand file's colours, fonts and logo replace the example brand motif in this skill.
+
 # Motion Showreel
 
 A showreel promises that every frame was a decision. This skill turns that into a

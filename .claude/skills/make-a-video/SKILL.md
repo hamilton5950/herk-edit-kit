@@ -3,6 +3,18 @@ name: make-a-video
 description: Beginner-friendly end-to-end video creator for HyperFrames. Use when the user says "make a video", "create a video", "new video", "build a video", "video from scratch", "I want to make a video", "help me create a video", or when someone who's never used HyperFrames before arrives with a concept, script, or rough idea and wants a finished MP4. Interviews the user in one pass, then builds the full video with mandatory preview and visual-verification gates.
 ---
 
+## H+A brand check (do this first)
+This kit makes videos for H+A brands. Before any step in this skill:
+1. Confirm the brand: the `Brand:` line at the top of the project's `DESIGN.md`. If it is missing, ask
+   "Which brand is this video for: VISION, MWACA, ACA, NACAT, AEC, BIMRS or EuroTrain?" and record it there.
+2. Read `brands/<BRAND>/BRAND.md` and follow it. Re-read its colour, font, logo, video-style and end-card
+   sections before choosing colours, type, on-screen text, captions, music, motion graphics or the end card.
+   Where this skill or Nate's house style disagrees with the brand file, the brand file wins; the user's
+   direct request beats both. Use logos and fonts from `assets/brand/` (copied from `brands/<BRAND>/`).
+3. If the brand file says NOT FILLED IN YET, tell the user and ask whether to continue with neutral styling.
+   Never invent brand colours, fonts, logos, taglines or event details.
+4. If the video would benefit from real event footage, offer B-roll from the brand's library (see the `broll` skill).
+
 # Make a Video — The Beginner-to-Finished-MP4 Skill
 
 Two phases, eight sequential gates. Every gate produces a concrete artifact the next gate consumes. Don't skip gates.

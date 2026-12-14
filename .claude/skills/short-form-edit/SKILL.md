@@ -3,6 +3,18 @@ name: short-form-edit
 description: Turn talking-head footage into a finished reel, YouTube Short, or short advertisement with curiosity-led openings, earned payoffs, story-driven cuts, transcript-synced motion graphics, moving B-roll, captions, subtle music, and synchronized sound effects. Use for short-form editing; use edit-video for long-form videos and cut-silences for pause removal alone.
 ---
 
+## H+A brand check (do this first)
+This kit makes videos for H+A brands. Before any step in this skill:
+1. Confirm the brand: the `Brand:` line at the top of the project's `DESIGN.md`. If it is missing, ask
+   "Which brand is this video for: VISION, MWACA, ACA, NACAT, AEC, BIMRS or EuroTrain?" and record it there.
+2. Read `brands/<BRAND>/BRAND.md` and follow it. Re-read its colour, font, logo, video-style and end-card
+   sections before choosing colours, type, on-screen text, captions, music, motion graphics or the end card.
+   Where this skill or Nate's house style disagrees with the brand file, the brand file wins; the user's
+   direct request beats both. Use logos and fonts from `assets/brand/` (copied from `brands/<BRAND>/`).
+3. If the brand file says NOT FILLED IN YET, tell the user and ask whether to continue with neutral styling.
+   Never invent brand colours, fonts, logos, taglines or event details.
+4. If the video would benefit from cutaways or event footage, offer B-roll from the brand's library (see the `broll` skill).
+
 # Short form edit
 
 Input: a source-video path and an optional reference-reel path.

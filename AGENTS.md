@@ -3,6 +3,25 @@
 Turn a talking-head recording into an intentional edit using local HyperFrames
 rendering, transcript-driven cuts, and reusable motion graphics.
 
+## H+A Events team rules (read first; these override the rest of this guide)
+
+This copy of the kit is H+A Events' team kit. Every video belongs to one brand:
+**VISION, MWACA, ACA, NACAT, AEC, BIMRS or EuroTrain**.
+
+1. **Ask the brand first.** At the start of any video work, ask: "Which brand is this video for:
+   VISION, MWACA, ACA, NACAT, AEC, BIMRS or EuroTrain?" unless the project's `DESIGN.md` already
+   starts with a `Brand:` line. Create new projects with
+   `npm run new-video -- <slug> --brand <BRAND>`, which records the brand and copies its logos and fonts.
+2. **Follow the brand file throughout.** Read `brands/<BRAND>/BRAND.md` before the first step and
+   re-read it before choosing colours, fonts, on-screen text, captions, music, motion graphics, B-roll
+   and the end card. It overrides Nate's house style, the starter `DESIGN.md` and skill defaults; the
+   user's direct request overrides it. If it says NOT FILLED IN YET, say so and ask before continuing.
+   Never invent brand colours, fonts, logos, taglines or event details.
+3. **B-roll comes from the brand's library** through the `broll` skill and `npm run broll`. Library links
+   live only in `.env` as `<BRAND>_BROLL_URL`. Never print, paste or commit them. This repository is public.
+4. **Team copy rules.** Don't update HyperFrames, its skills or npm packages, and don't run `npm audit fix`:
+   Sheri updates the team copy. Never commit or push footage, renders, `.env` or client files.
+
 ## Runtime routing
 
 `AGENTS.md` and `CLAUDE.md` contain the same standing guide. Keep them synchronized.
@@ -26,6 +45,7 @@ For one stage, load the matching local skill:
 | New motion-graphics video from a brief | `make-a-video` |
 | Website-inspired compositions | `website-to-hyperframes` |
 | Full raw-video edit | `edit-video` |
+| B-roll from an H+A brand library | `broll` |
 | Silence removal | `cut-silences` |
 | Retakes, false starts, or stutters | `cut-mistakes` |
 | Narrative arc, persistent world, and visual callbacks | `video-storytelling` |

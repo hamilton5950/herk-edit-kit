@@ -3,6 +3,17 @@ name: video-storytelling
 description: Design and build the visual layer of a long-form talking-head video as one persistent world the camera moves through, instead of a sequence of separate graphics. Use when asked to edit a video, add motion graphics, design the visuals for a script, plan an edit, or fix an edit judged confusing, text-heavy, hard to follow, or "clearly made by an AI". Covers the persistent world, camera grammar, the spotlight rule, spatial open loops, ornament and token discipline, transcript timing, and the verification gates.
 ---
 
+## H+A brand check (do this first)
+This kit makes videos for H+A brands. Before any step in this skill:
+1. Confirm the brand: the `Brand:` line at the top of the project's `DESIGN.md`. If it is missing, ask
+   "Which brand is this video for: VISION, MWACA, ACA, NACAT, AEC, BIMRS or EuroTrain?" and record it there.
+2. Read `brands/<BRAND>/BRAND.md` and follow it. Re-read its colour, font, logo, video-style and end-card
+   sections before choosing colours, type, on-screen text, captions, music, motion graphics or the end card.
+   Where this skill or Nate's house style disagrees with the brand file, the brand file wins; the user's
+   direct request beats both. Use logos and fonts from `assets/brand/` (copied from `brands/<BRAND>/`).
+3. If the brand file says NOT FILLED IN YET, tell the user and ask whether to continue with neutral styling.
+   Never invent brand colours, fonts, logos, taglines or event details.
+
 # Video storytelling
 
 How to build the visual layer of a long-form video so a viewer is still oriented
