@@ -5,7 +5,7 @@ Every video made with this kit belongs to one of these brands. Each has its own 
 | Brand | Folder | Status |
 |---|---|---|
 | VISION | `brands/VISION/` | Filled in (from the VISION Brand Guideline and 2027 Theme Guide) |
-| MWACA | `brands/MWACA/` | Needs filling in |
+| MWACA | `brands/MWACA/` | Filled in (from the MWACA Brand Guideline, July 2026); logo files still needed |
 | ACA | `brands/ACA/` | Needs filling in |
 | NACAT | `brands/NACAT/` | Needs filling in |
 | AEC | `brands/AEC/` | Needs filling in |
